@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Recognition model is larger than GitHub's normal file limit.
+models/w600k_r50.onnx
+models/*.part

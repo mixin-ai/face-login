@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  face-engine:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: face-engine
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+    environment:
+      FACE_THRESHOLD: "0.45"
+      LIVENESS_THRESHOLD: "0.50"
+      LIVENESS_LIVE_CLASS: "0"
+      ORT_INTRA_THREADS: "2"
+      ORT_INTER_THREADS: "1"
+      EMBED_MODEL_PATH: "/models/w600k_r50.onnx"
+      LIVENESS_MODEL_PATH: "/models/liveness_facenox.onnx"
+    volumes:
+      - ./models:/models:ro
